@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PINS FX build (Ant, JavaFX SDK 1.3 javafxc task). UNVERIFIED: the task/attribute names are from memory of the 1.x
+     NetBeans-generated build scripts; never run. Set javafx.sdk to the JavaFX 1.3 SDK folder (needs JDK 6). -->
+<project name="PinsFx" default="build" basedir=".">
+    <property name="javafx.sdk" value="C:/Program Files/Sun/JavaFX 1.3/javafx-sdk1.3"/>
+    <property name="build" value="build"/>
+    <taskdef name="javafxc" classname="com.sun.tools.javafx.ant.JavaFxAntTask"
+             classpath="${javafx.sdk}/lib/shared/javafxc.jar"/>
+    <target name="build">
+        <mkdir dir="${build}"/>
+        <javafxc srcdir="src" destdir="${build}" includeantruntime="false">
+            <classpath>
+                <fileset dir="${javafx.sdk}/lib" includes="**/*.jar"/>
+            </classpath>
+        </javafxc>
+    </target>
+    <target name="selftest" depends="build">
+        <javafxc srcdir="tests" destdir="${build}" includeantruntime="false">
+            <classpath>
+                <pathelement location="${build}"/>
+                <fileset dir="${javafx.sdk}/lib" includes="**/*.jar"/>
+            </classpath>
+        </javafxc>
+        <java classname="pins.fx.SelfTest" fork="true">
+            <classpath>
+                <pathelement location="${build}"/>
+                <fileset dir="${javafx.sdk}/lib" includes="**/*.jar"/>
+            </classpath>
+        </java>
+    </target>
+    <target name="run" depends="build">
+        <java classname="pins.fx.Main" fork="true">
+            <classpath>
+                <pathelement location="${build}"/>
+                <fileset dir="${javafx.sdk}/lib" includes="**/*.jar"/>
+            </classpath>
+        </java>
+    </target>
+    <target name="clean"><delete dir="${build}"/></target>
+</project>
